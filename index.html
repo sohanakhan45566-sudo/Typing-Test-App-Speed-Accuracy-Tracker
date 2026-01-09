@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Typing test app</title>
+    <style>
+       * {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Segoe UI", Arial, sans-serif;
+  text-align: center;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #e2b9b9, #f6d6d6);
+  color: #1f1f1f;
+  padding: 30px 15px;
+}
+
+/* Headings */
+h1 {
+  color: #b1124a;
+  margin-bottom: 10px;
+}
+
+p {
+  font-size: 18px;
+  color: #b1124a;
+  margin-bottom: 20px;
+}
+
+/* Text to type */
+#text-to-type {
+  max-width: 800px;
+  margin: 20px auto;
+  padding: 15px 20px;
+  font-size: 22px;
+  font-style: italic;
+  color: #8f1d3f;
+  background: rgba(255, 255, 255, 0.6);
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+/* Textarea */
+#input {
+  display: block;
+  margin: 25px auto;
+  width: 100%;
+  max-width: 700px;
+  height: 150px;
+  font-size: 18px;
+  padding: 15px;
+  border-radius: 12px;
+  border: none;
+  outline: none;
+  font-family: inherit;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+}
+
+/* Buttons */
+button {
+  font-size: 16px;
+  padding: 12px 24px;
+  border: none;
+  margin: 10px;
+  cursor: pointer;
+  border-radius: 12px;
+  background-color: #b1124a;
+  color: #ffffff;
+  transition: all 0.3s ease;
+}
+
+button:hover {
+  transform: translateY(-2px);
+  background-color: #8f1d3f;
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.25);
+}
+
+/* Results card */
+#results {
+  margin: 30px auto;
+  padding: 15px 25px;
+  font-size: 18px;
+  background: rgba(255, 255, 255, 0.75);
+  border-radius: 12px;
+  max-width: 320px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+/* Result text */
+#results p {
+  color: #7a1435;
+  margin: 8px 0;
+  font-weight: 500;
+}
+
+           /* Responsive tweaks */
+         @media (max-width: 600px) {
+         #text-to-type {
+          font-size: 18px;
+            }
+
+          #input {
+          height: 120px;
+           }
+        }
+
+
+    </style>
+</head>
+<body>
+    <h1>Typing test app</h1>
+    <p>Test your typing speed and accuracy😉.</p>
+    <div id="text-to-type">
+         The quick brown fox jumps over the lazy dog.
+    </div>
+    <p>
+        <span id="time">60 </span>seconds🕒
+    </p>
+    <textarea 
+    id="input"
+    placeholder="start typing here...😊"
+    rows="5"
+    cols="50"></textarea>
+
+    <div>
+        <button id="start-btn">Start</button>
+        <button id="reset-btn">Reset</button>
+    </div>
+
+    <div id="results">
+        <p>WPM :<span id="wpm">0</span></p>
+        <p>Accuracy :<span id="accuracy">0</span>%</p>
+    </div>
+
+
+    <script>
+        const textToType = document.getElementById("text-to-type");
+        const input = document.getElementById("input");
+        const timeDisplay = document.getElementById("time");
+        const startBtn = document.getElementById("start-btn");
+        const resetBtn = document.getElementById("reset-btn");
+        const wpmDisplay = document.getElementById("wpm");
+        const accuracyDisplay = document.getElementById("accuracy");
+
+       let timeLeft = 60;
+       let timer;
+       let isTiming = false;
+
+         startBtn.addEventListener("click", () => {
+           isTiming = true;
+           input.focus();
+           timer = setInterval(() => {
+             timeLeft--;
+             timeDisplay.textContent = timeLeft;
+             if (timeLeft <= 0) {
+               clearInterval(timer);
+               calculateResults();
+             }
+           }, 1000);
+         });
+         resetBtn.addEventListener("click", () => {
+             // Stop the timer if running
+            clearInterval(timer);
+            isTiming = false;
+
+              // Reset time
+              timeLeft = 60;
+            timeDisplay.textContent = timeLeft;
+
+           // Clear and enable input
+             input.value = "";
+            input.disabled = false;
+              input.focus();
+
+          // Reset results
+            wpmDisplay.textContent = 0;
+             accuracyDisplay.textContent = 0;
+             });
+
+
+         function calculateResults() {
+           const wordsTyped = input.value.trim().split(/\s+/).filter(Boolean).length;
+           const wpm = Math.round(wordsTyped / 1);
+           wpmDisplay.textContent = wpm;
+
+           let correctChars = 0;
+           for (let i=0; i<input.value.length; i++) {
+             if (input.value[i] === textToType.textContent[i]) {
+               correctChars++;
+             }
+           }
+           const accuracyPercentage = Math.round((correctChars / textToType.textContent.length) * 100);
+           accuracyDisplay.textContent = accuracyPercentage;
+         }
+
+    </script>
+</body>
+</html>
